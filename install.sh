@@ -45,8 +45,7 @@ for comp in "$REPO_DIR/dots"/*; do
     name="$(basename "$comp")"
     if [[ "$name" == "starship.toml" ]]; then
         cp -a "$comp" "$HOME/.config/starship.toml"
-    else
-        mkdir -p "$HOME/.config"
+    elif [[ -d "$comp" ]]; then
         cp -a "$comp" "$HOME/.config/$name"
     fi
 done
