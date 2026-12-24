@@ -1,0 +1,48 @@
+{
+    // Optional API key from https://wallhaven.cc/settings/account
+    // Needed for NSFW content or higher rate limits.
+    "api_key": "",
+
+    // Search query (tags, user, id). Leave empty for all.
+    "query": "",
+
+    // Categories (3 digits: general/anime/people - 1=on, 0=off)
+    // "111" = all,  "100" = general only,  "110" = general+anime
+    "categories": "111",
+
+    // Purity (3 digits: sfw/sketchy/nsfw - 1=on, 0=off)
+    // "100" = SFW,  "110" = SFW+sketchy,  "111" = everything
+    "purity": "100",
+
+    // Specific resolutions to look for (comma-separated)
+    // "resolutions": ["1920x1080", "2560x1440"],
+
+    // Aspect ratios (comma-separated, e.g. "16x9", "16x10")
+    // "ratios": "16x9",
+
+    // Minimum resolution (e.g. "1920x1080")
+    "atleast": "1920x1080",
+
+    // Sorting: "toplist", "random", "date_added", "views", "favorites", "relevance"
+    "sorting": "relevance",
+
+    // Order: "desc", "asc"
+    "order": "desc",
+
+    // Enable auto-rotation daemon (true/false).
+    // When true, run `wallhaven-fetch daemon` or autostart via systemd.
+    "daemon_enabled": false,
+
+    // Auto-rotation interval in minutes.
+    "interval_minutes": 5,
+
+    // Switch to the "dynamic" scheme on wallpaper change so colors
+    // are regenerated from each new wallpaper (true/false).
+    "use_dynamic_scheme": false,
+    
+    "max_keep_wallpapers": 30,
+
+
+    // Turn off auto-delete of wallpapers
+    "auto_delete_wallpapers": false
+}

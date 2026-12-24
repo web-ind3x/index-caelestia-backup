@@ -1,0 +1,246 @@
+{
+    "appearance": {
+        "transparency": {
+            "base": 0.5,
+            "enabled": true,
+            "layers": 0.4
+        }
+    },
+    "background": {
+        "desktopClock": {
+            "enabled": false,
+            "position": "middle-center",
+            "scale": 2.2
+        },
+        "desktopIcons": {
+            "enabled": true
+        },
+        "desktopWidgets": {
+            "blur": false,
+            "enabled": true,
+            "entries": [
+                {
+                    "col": -1,
+                    "enabled": false,
+                    "id": "clock",
+                    "right": false,
+                    "row": -1,
+                    "type": "analogue"
+                },
+                {
+                    "col": -1,
+                    "enabled": true,
+                    "id": "resources",
+                    "right": false,
+                    "row": -1,
+                    "type": "rings-all"
+                },
+                {
+                    "col": -1,
+                    "enabled": true,
+                    "id": "media",
+                    "right": false,
+                    "row": -1,
+                    "type": "default"
+                },
+                {
+                    "col": -1,
+                    "enabled": true,
+                    "id": "visualiser",
+                    "right": false,
+                    "row": -1,
+                    "type": "default"
+                },
+                {
+                    "col": -1,
+                    "enabled": false,
+                    "id": "fetch",
+                    "right": false,
+                    "row": -1,
+                    "type": "large"
+                },
+                {
+                    "col": -1,
+                    "enabled": false,
+                    "id": "photo",
+                    "right": false,
+                    "row": -1,
+                    "type": "default"
+                },
+                {
+                    "col": -1,
+                    "enabled": true,
+                    "id": "battery",
+                    "right": false,
+                    "row": -1,
+                    "type": "default"
+                },
+                {
+                    "col": -1,
+                    "enabled": true,
+                    "id": "weather",
+                    "right": false,
+                    "row": -1,
+                    "type": "default"
+                },
+                {
+                    "col": -1,
+                    "enabled": true,
+                    "id": "fetch",
+                    "right": false,
+                    "row": -1,
+                    "type": "compact"
+                },
+                {
+                    "col": -1,
+                    "enabled": false,
+                    "id": "clock",
+                    "right": false,
+                    "row": -1,
+                    "type": "minimal"
+                }
+            ],
+            "position": "top-right"
+        },
+        "wallpaperEnabled": true,
+        "visualiser": {
+            "enabled": false
+        }
+    },
+    "bar": {
+        "activeWindow": {
+            "compact": true
+        },
+        "clock": {
+            "background": false,
+            "showDate": true
+        },
+        "persistent": false,
+        "popouts": {
+            "statusIcons": true
+        },
+        "position": "Left",
+        "showOnHover": true,
+        "statusIcons": [
+            {
+                "enabled": true,
+                "id": "lockStatus"
+            },
+            {
+                "enabled": true,
+                "id": "audio"
+            },
+            {
+                "enabled": true,
+                "id": "microphone"
+            },
+            {
+                "enabled": false,
+                "id": "kbLayout"
+            },
+            {
+                "enabled": true,
+                "id": "network"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": true,
+                "id": "battery"
+            }
+        ],
+        "tray": {
+            "background": false,
+            "compact": true,
+            "recolour": false
+        }
+    },
+    "border": {
+        "thickness": 0
+    },
+    "dashboard": {
+        "performance": {
+            "showBattery": true
+        },
+        "showPerformance": true
+    },
+    "general": {
+        "battery": {
+            "powerManagement": {
+                "enabled": true
+            }
+        }
+    },
+    "hotCorners": {
+        "bottomLeft": "None",
+        "topRight": "Sidebar"
+    },
+    "launcher": {
+        "maxShown": 7,
+        "maxWallpapers": 30,
+        "useFuzzy": {
+            "actions": true,
+            "apps": true,
+            "schemes": true,
+            "variants": true,
+            "wallpapers": true
+        }
+    },
+    "lock": {
+        "analogueClock": true,
+        "profileShape": "Circle"
+    },
+    "services": {
+        "visualiserBars": 62
+    },
+    "session": {
+        "commands": {
+            "logout": [
+                "hyprctl",
+                "dispatch",
+                "exit"
+            ]
+        }
+    },
+    "sidebar": {
+        "dragThreshold": 75,
+        "enabled": true
+    },
+    "utilities": {
+        "cards": {
+            "phoneShare": true
+        },
+        "quickToggles": [
+            {
+                "enabled": true,
+                "id": "wifi"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": true,
+                "id": "mic"
+            },
+            {
+                "enabled": true,
+                "id": "settings"
+            },
+            {
+                "enabled": true,
+                "id": "gameMode"
+            },
+            {
+                "enabled": true,
+                "id": "dnd"
+            },
+            {
+                "enabled": true,
+                "id": "vpn"
+            }
+        ]
+    }
+}

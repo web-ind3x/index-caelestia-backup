@@ -1,0 +1,23 @@
+#!/bin/sh
+# backlight-dim save <percent>   save the current brightness once, then set <percent>% (0 is allowed)
+# backlight-dim restore          put the saved brightness back
+f="${XDG_CACHE_HOME:-$HOME/.cache}/caelestia/dim-saved"
+case "$1" in
+    save)
+        level="${2:-15}"
+        cur=$(brightnessctl g)
+        max=$(brightnessctl m)
+        # Already at or below the target (dimmed, or off behind a closed lid): leave it alone
+        [ $((cur * 100)) -le $((level * max)) ] && exit 0
+        mkdir -p "$(dirname "$f")"
+        [ -f "$f" ] || echo "$cur" > "$f"
+        brightnessctl set "${level}%" > /dev/null
+        ;;
+    restore)
+        if [ -f "$f" ]; then
+            brightnessctl set "$(cat "$f")" > /dev/null
+            rm -f "$f"
+        fi
+        ;;
+esac
+exit 0

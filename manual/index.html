@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jone OS — User Manual</title><style>
+@page { size: A4; margin: 16mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Noto Sans', 'DejaVu Sans', system-ui, sans-serif; color: #e6e1e9;
+       background: #16131b; margin: 0; line-height: 1.55; font-size: 10.5pt; }
+.wrap { max-width: 960px; margin: auto; padding: 32px 40px; background: #16131b; }
+header { border-bottom: 2px solid #cba6f7; padding-bottom: 14px; margin-bottom: 24px; }
+h1 { font-size: 26pt; margin: 0 0 4px; color: #f5e6ff; letter-spacing: -0.5px; }
+h2 { font-size: 16pt; color: #cba6f7; margin-top: 30px; border-bottom: 1px solid #3b3347; padding-bottom: 6px; }
+h3 { font-size: 12.5pt; color: #94e2d5; margin-top: 22px; }
+p, li, td, th { color: #d9d3df; }
+strong { color: #f9e2af; }
+code { background: #282333; color: #a6e3a1; padding: 1px 5px; border-radius: 4px;
+       font-family: 'JetBrains Mono', monospace; font-size: 0.88em; white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 9.6pt; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #2e2838; vertical-align: top; }
+th { color: #cba6f7; font-weight: 600; background: #211c29; }
+tr:nth-child(even) td { background: #1c1822; }
+.search { position: sticky; top: 0; background: #16131b; padding: 10px 0; z-index: 5; border-bottom: 1px solid #3b3347; }
+.search input { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid #4b4059;
+                background: #211c29; color: #e6e1e9; font-size: 11pt; }
+footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #3b3347;
+         color: #8b8298; font-size: 9pt; }
+@media print { .search { display: none; } body, .wrap { background: #fff; color: #222; }
+  h1, h2, h3, strong, p, li, td, th { color: #222; } h2 { color: #6c3fb5; } h3 { color: #0b6b5c; }
+  code { background: #f2eef7; color: #3a2b52; } th { background: #f2eef7; color: #4b287a; }
+  tr:nth-child(even) td { background: #faf8fc; } table { font-size: 8.5pt; } }
+</style></head>
+<body><div class="wrap">
+<div class="search"><input id="q" type="search" placeholder="Search keybinds, apps, troubleshooting…" oninput="filter(this.value)"></div>
+<header><h1>jone OS — User Manual</h1></header>
+<p>Hyprland + Caelestia + Quickshell. Built for friends — no prior Arch knowledge needed.</p>
+<h2>First 5 minutes: how to navigate</h2>
+<p><strong>Super</strong> means the Windows/Super key. It is the main modifier for almost everything.</p>
+<ol><li><strong>Open an app:</strong> tap <strong>Super</strong> once. The Caelestia launcher appears — just start typing</li></ol>
+<p>   (e.g. <code>zen</code>, <code>steam</code>, <code>heroic</code>, <code>whatsapp</code>, <code>telegram</code>, <code>artcraft</code>), use <strong>↑/↓</strong> and <strong>Enter</strong>.</p>
+<p>   Press <strong>Esc</strong> to close.</p>
+<p>2. <strong>Move between workspaces:</strong> <strong>SUPER + 1…9 / 0</strong> jumps to workspace 1–10.</p>
+<p>   Use <strong>SUPER + mouse scroll</strong> or <strong>SUPER + PgUp/PgDn</strong> to step through them.</p>
+<p>   On a touchpad, <strong>4-finger horizontal swipe</strong> changes workspace.</p>
+<p>3. <strong>Move a window:</strong> hold <strong>SUPER + Left Mouse</strong> and drag from anywhere on the window,</p>
+<p>   or <strong>SUPER + SHIFT + Arrow</strong> to nudge it to another monitor/workspace.</p>
+<p>   <strong>SUPER + Right Mouse</strong> drag resizes.</p>
+<p>4. <strong>The Notch Pill (top-center):</strong> hover the top-center edge to make the notch peek down;</p>
+<p>   click or drag down to open the <strong>Dashboard</strong> (quick settings, media, performance,</p>
+<p>   brightness/volume, widgets). Moving to the <strong>top-right corner</strong> opens the <strong>Sidebar</strong>.</p>
+<p>5. <strong>Special workspaces</strong> are sticky &quot;drawer&quot; desktops:</p>
+<p>   <strong>SUPER + S</strong> scratchpad, <strong>SUPER + M</strong> music, <strong>SUPER + D</strong> chat,</p>
+<p>   <strong>SUPER + R</strong> todo, <strong>CTRL + SHIFT + Escape</strong> system monitor.</p>
+<p>   Press the same combo again to hide them.</p>
+<p>6. <strong>Lock / sleep / power:</strong> <strong>SUPER + L</strong> locks, <strong>SUPER + SHIFT + L</strong> sleeps,</p>
+<p>   <strong>CTRL + ALT + Delete</strong> opens the session menu (logout, reboot, shutdown).</p>
+<p>7. <strong>Change wallpaper:</strong> <strong>SUPER + ALT + W</strong> fetches a random Wallhaven wallpaper;</p>
+<p>   <strong>SUPER + ALT + G</strong> opens the visual Wallhaven picker.</p>
+<p>8. <strong>Clipboard &amp; emoji:</strong> <strong>SUPER + V</strong> clipboard history, <strong>SUPER + .</strong> emoji picker.</p>
+<p><strong>Touchpad gestures (3/4 fingers):</strong> 3-finger up = special workspace, 3-finger down =</p>
+<p>scratchpad toggle, 4-finger horizontal swipe = switch workspace, 4-finger down = sleep.</p>
+<h2>Included apps — quick guide</h2>
+<table><thead><tr><th>App</th><th>What it&#x27;s for</th></tr></thead><tbody>
+<tr><td><strong>Zen Browser</strong> (<code>SUPER + W</code>)</td><td>Default web browser; clean, themed to match Caelestia</td></tr>
+<tr><td><strong>Steam</strong></td><td>Game library (launcher in app menu / launcher)</td></tr>
+<tr><td><strong>Heroic Games Launcher</strong></td><td>GOG / Epic / Amazon Games launcher</td></tr>
+<tr><td><strong>WhatsApp</strong></td><td>Chat; auto-grouped into the Chat special workspace (<code>SUPER + D</code>)</td></tr>
+<tr><td><strong>Telegram</strong></td><td>Chat; also grouped into the Chat special workspace</td></tr>
+<tr><td><strong>ArtCraft Launcher</strong></td><td>Custom app/game launcher from the ArtCraft suite</td></tr>
+<tr><td><strong>KDE Connect</strong></td><td>Pair your phone (<code>kdeconnect</code> in app menu) — also powers the phone battery widget on the desktop</td></tr>
+<tr><td><strong>Caelestia Shell</strong></td><td>Notch pill, desktop widgets, launcher, sidebar, lock screen and system dashboard</td></tr>
+<tr><td><strong>foot / Thunar / btop / fastfetch</strong></td><td>Terminal, file manager, system monitor, system info</td></tr>
+</tbody></table>
+<h2>Troubleshooting</h2>
+<table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Panel/widgets glitched or disappeared</td><td><strong>CTRL + SUPER + ALT + R</strong> restarts the Quickshell panel</td></tr>
+<tr><td>Panel completely stuck</td><td><strong>CTRL + SUPER + SHIFT + R</strong> kills it, then <strong>SUPER + L</strong> restores lock/shell</td></tr>
+<tr><td>Need to reboot, shut down or log out</td><td><strong>CTRL + ALT + Delete</strong> opens the session menu</td></tr>
+<tr><td>Wi-Fi not connected</td><td>Click the network icon in the notch dashboard, or run <code>nmtui</code> in a terminal</td></tr>
+<tr><td>Wallpaper / colors look wrong</td><td>Run <code>caelestia scheme set -n caelestia</code> and <code>caelestia shell -d</code></td></tr>
+<tr><td>Where are my configs?</td><td><code>~/.config/caelestia/</code> (rice settings), <code>~/.config/hypr/</code> (Hyprland), <code>~/.config/quickshell/caelestia/</code> (custom shell), <code>~/.config/caelestia/hypr-user.lua</code> (personal tweaks)</td></tr>
+<tr><td>Full keybind help in terminal</td><td>Run <code>jone-help</code> (or <code>jone-help keys</code>, <code>jone-help apps</code>, <code>jone-help wifi</code>)</td></tr>
+</tbody></table>
+<h2>Complete keybind reference</h2>
+<h3>Shell &amp; Panels</h3>
+<table><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>CTRL + ALT + C</code></td><td>Clear all notifications (even when locked)</td></tr>
+<tr><td><code>CTRL + ALT + Delete</code></td><td>Open session menu (lock, sleep, reboot, shutdown)</td></tr>
+<tr><td><code>CTRL + SUPER + SHIFT + R</code></td><td>Kill Quickshell panel</td></tr>
+<tr><td><code>SUPER + K</code></td><td>Toggle launcher, dashboard and OSD together</td></tr>
+<tr><td><code>SUPER + L</code></td><td>Lock screen</td></tr>
+<tr><td><code>SUPER + N</code></td><td>Toggle sidebar</td></tr>
+</tbody></table>
+<h3>Workspaces</h3>
+<table><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>CTRL + SHIFT + Escape</code></td><td>Toggle system monitor workspace (btop)</td></tr>
+<tr><td><code>CTRL + SUPER + 0</code></td><td>Switch to workspace group 10</td></tr>
+<tr><td><code>CTRL + SUPER + 1</code></td><td>Switch to workspace group 1</td></tr>
+<tr><td><code>CTRL + SUPER + 2</code></td><td>Switch to workspace group 2</td></tr>
+<tr><td><code>CTRL + SUPER + 3</code></td><td>Switch to workspace group 3</td></tr>
+<tr><td><code>CTRL + SUPER + 4</code></td><td>Switch to workspace group 4</td></tr>
+<tr><td><code>CTRL + SUPER + 5</code></td><td>Switch to workspace group 5</td></tr>
+<tr><td><code>CTRL + SUPER + 6</code></td><td>Switch to workspace group 6</td></tr>
+<tr><td><code>CTRL + SUPER + 7</code></td><td>Switch to workspace group 7</td></tr>
+<tr><td><code>CTRL + SUPER + 8</code></td><td>Switch to workspace group 8</td></tr>
+<tr><td><code>CTRL + SUPER + 9</code></td><td>Switch to workspace group 9</td></tr>
+<tr><td><code>CTRL + SUPER + ALT + 0</code></td><td>Move window to workspace group 10</td></tr>
+<tr><td><code>CTRL + SUPER + ALT + 1</code></td><td>Move window to workspace group 1</td></tr>
+<tr><td><code>CTRL + SUPER + ALT + 2</code></td><td>Move window to workspace group 2</td></tr>
+<tr><td><code>CTRL + SUPER + ALT + 3</code></td><td>Move window to workspace group 3</td></tr>
+<tr><td><code>CTRL + SUPER + ALT + 4</code></td><td>Move window to workspace group 4</td></tr>
+<tr><td><code>CTRL + SUPER + ALT + 5</code></td><td>Move window to workspace group 5</td></tr>
+<tr><td><code>CTRL + SUPER + ALT + 6</code></td><td>Move window to workspace group 6</td></tr>
+<tr><td><code>CTRL + SUPER + ALT + 7</code></td><td>Move window to workspace group 7</td></tr>
+<tr><td><code>CTRL + SUPER + ALT + 8</code></td><td>Move window to workspace group 8</td></tr>
+<tr><td><code>CTRL + SUPER + ALT + 9</code></td><td>Move window to workspace group 9</td></tr>
+<tr><td><code>CTRL + SUPER + Left</code></td><td>Previous workspace</td></tr>
+<tr><td><code>CTRL + SUPER + Right</code></td><td>Next workspace</td></tr>
+<tr><td><code>CTRL + SUPER + SHIFT + Down</code></td><td>Move window back from the special workspace</td></tr>
+<tr><td><code>CTRL + SUPER + SHIFT + Left</code></td><td>Move window to previous workspace</td></tr>
+<tr><td><code>CTRL + SUPER + SHIFT + Right</code></td><td>Move window to next workspace</td></tr>
+<tr><td><code>CTRL + SUPER + SHIFT + Up</code></td><td>Move active window to the special (scratchpad) workspace</td></tr>
+<tr><td><code>CTRL + SUPER + Scroll Down</code></td><td>Next workspace group</td></tr>
+<tr><td><code>CTRL + SUPER + Scroll Up</code></td><td>Previous workspace group</td></tr>
+<tr><td><code>SUPER + 0</code></td><td>Switch to workspace 10</td></tr>
+<tr><td><code>SUPER + 1</code></td><td>Switch to workspace 1</td></tr>
+<tr><td><code>SUPER + 2</code></td><td>Switch to workspace 2</td></tr>
+<tr><td><code>SUPER + 3</code></td><td>Switch to workspace 3</td></tr>
+<tr><td><code>SUPER + 4</code></td><td>Switch to workspace 4</td></tr>
+<tr><td><code>SUPER + 5</code></td><td>Switch to workspace 5</td></tr>
+<tr><td><code>SUPER + 6</code></td><td>Switch to workspace 6</td></tr>
+<tr><td><code>SUPER + 7</code></td><td>Switch to workspace 7</td></tr>
+<tr><td><code>SUPER + 8</code></td><td>Switch to workspace 8</td></tr>
+<tr><td><code>SUPER + 9</code></td><td>Switch to workspace 9</td></tr>
+<tr><td><code>SUPER + ALT + 0</code></td><td>Move window to workspace 10</td></tr>
+<tr><td><code>SUPER + ALT + 1</code></td><td>Move active window to workspace 1</td></tr>
+<tr><td><code>SUPER + ALT + 2</code></td><td>Move active window to workspace 2</td></tr>
+<tr><td><code>SUPER + ALT + 3</code></td><td>Move active window to workspace 3</td></tr>
+<tr><td><code>SUPER + ALT + 4</code></td><td>Move active window to workspace 4</td></tr>
+<tr><td><code>SUPER + ALT + 5</code></td><td>Move active window to workspace 5</td></tr>
+<tr><td><code>SUPER + ALT + 6</code></td><td>Move active window to workspace 6</td></tr>
+<tr><td><code>SUPER + ALT + 7</code></td><td>Move active window to workspace 7</td></tr>
+<tr><td><code>SUPER + ALT + 8</code></td><td>Move active window to workspace 8</td></tr>
+<tr><td><code>SUPER + ALT + 9</code></td><td>Move active window to workspace 9</td></tr>
+<tr><td><code>SUPER + ALT + PgDn</code></td><td>Move window to next workspace</td></tr>
+<tr><td><code>SUPER + ALT + PgUp</code></td><td>Move window to previous workspace</td></tr>
+<tr><td><code>SUPER + ALT + S</code></td><td>Move active window to the special (scratchpad) workspace</td></tr>
+<tr><td><code>SUPER + ALT + Scroll Down</code></td><td>Move window to next workspace</td></tr>
+<tr><td><code>SUPER + ALT + Scroll Up</code></td><td>Move window to previous workspace</td></tr>
+<tr><td><code>SUPER + D</code></td><td>Toggle chat workspace (WhatsApp / Telegram)</td></tr>
+<tr><td><code>SUPER + Down</code></td><td>Focus the window down</td></tr>
+<tr><td><code>SUPER + Left</code></td><td>Focus the window left</td></tr>
+<tr><td><code>SUPER + M</code></td><td>Toggle music workspace</td></tr>
+<tr><td><code>SUPER + PgDn</code></td><td>Next workspace</td></tr>
+<tr><td><code>SUPER + PgUp</code></td><td>Previous workspace</td></tr>
+<tr><td><code>SUPER + R</code></td><td>Toggle todo workspace</td></tr>
+<tr><td><code>SUPER + Right</code></td><td>Focus the window right</td></tr>
+<tr><td><code>SUPER + S</code></td><td>Toggle special (scratchpad) workspace</td></tr>
+<tr><td><code>SUPER + SHIFT + Down</code></td><td>Move the active window down (to another monitor/workspace)</td></tr>
+<tr><td><code>SUPER + SHIFT + Left</code></td><td>Move the active window left (to another monitor/workspace)</td></tr>
+<tr><td><code>SUPER + SHIFT + Right</code></td><td>Move the active window right (to another monitor/workspace)</td></tr>
+<tr><td><code>SUPER + SHIFT + Up</code></td><td>Move the active window up (to another monitor/workspace)</td></tr>
+<tr><td><code>SUPER + Scroll Down</code></td><td>Next workspace</td></tr>
+<tr><td><code>SUPER + Scroll Up</code></td><td>Previous workspace</td></tr>
+<tr><td><code>SUPER + Up</code></td><td>Focus the window up</td></tr>
+</tbody></table>
+<h3>Window Groups</h3>
+<table><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>ALT + TAB</code></td><td>Cycle to next window</td></tr>
+<tr><td><code>CTRL + ALT + TAB</code></td><td>Cycle to next window group</td></tr>
+<tr><td><code>CTRL + SHIFT + ALT + TAB</code></td><td>Cycle to previous window group</td></tr>
+<tr><td><code>SHIFT + ALT + TAB</code></td><td>Cycle to previous window</td></tr>
+<tr><td><code>SUPER + ,</code></td><td>Group / ungroup active window</td></tr>
+<tr><td><code>SUPER + SHIFT + ,</code></td><td>Lock active window group</td></tr>
+<tr><td><code>SUPER + U</code></td><td>Remove window from its group</td></tr>
+</tbody></table>
+<h3>Window Management</h3>
+<table><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>CTRL + SUPER + ALT + \</code></td><td>Reset window to normal size and center it</td></tr>
+<tr><td><code>CTRL + SUPER + \</code></td><td>Center active window</td></tr>
+<tr><td><code>SUPER + -</code></td><td>Shrink window width</td></tr>
+<tr><td><code>SUPER + =</code></td><td>Grow window width</td></tr>
+<tr><td><code>SUPER + ALT + Down</code></td><td>Grow window height</td></tr>
+<tr><td><code>SUPER + ALT + F</code></td><td>Toggle maximized (keeps titlebar/borders)</td></tr>
+<tr><td><code>SUPER + ALT + Left</code></td><td>Shrink window width</td></tr>
+<tr><td><code>SUPER + ALT + Right</code></td><td>Grow window width</td></tr>
+<tr><td><code>SUPER + ALT + Space</code></td><td>Toggle floating / tiled</td></tr>
+<tr><td><code>SUPER + ALT + Up</code></td><td>Shrink window height</td></tr>
+<tr><td><code>SUPER + ALT + \</code></td><td>Turn active window into Picture-in-Picture (always on top)</td></tr>
+<tr><td><code>SUPER + F</code></td><td>Toggle true fullscreen</td></tr>
+<tr><td><code>SUPER + Left Mouse Drag</code></td><td>Move a window by dragging from any spot</td></tr>
+<tr><td><code>SUPER + P</code></td><td>Pin / unpin active window on top</td></tr>
+<tr><td><code>SUPER + Q</code></td><td>Close active window</td></tr>
+<tr><td><code>SUPER + Right Mouse Drag</code></td><td>Resize a window by dragging</td></tr>
+<tr><td><code>SUPER + SHIFT + -</code></td><td>Shrink window height</td></tr>
+<tr><td><code>SUPER + SHIFT + =</code></td><td>Grow window height</td></tr>
+<tr><td><code>SUPER + X</code></td><td>Resize active window with keyboard/mouse</td></tr>
+<tr><td><code>SUPER + Z</code></td><td>Drag-move active window with keyboard/mouse</td></tr>
+</tbody></table>
+<h3>Apps</h3>
+<table><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>CTRL + ALT + V</code></td><td>Open audio mixer (pwvucontrol)</td></tr>
+<tr><td><code>SUPER + C</code></td><td>Open editor (micro in terminal)</td></tr>
+<tr><td><code>SUPER + E</code></td><td>Open file manager (Thunar)</td></tr>
+<tr><td><code>SUPER + T</code></td><td>Open terminal (foot)</td></tr>
+<tr><td><code>SUPER + W</code></td><td>Open browser (Zen Browser)</td></tr>
+</tbody></table>
+<h3>Screenshots &amp; Recording</h3>
+<table><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>CTRL + ALT + R</code></td><td>Start / stop screen recording</td></tr>
+<tr><td><code>PrintScreen</code></td><td>Take a screenshot</td></tr>
+<tr><td><code>SUPER + ALT + R</code></td><td>Record screen with audio</td></tr>
+<tr><td><code>SUPER + SHIFT + ALT + R</code></td><td>Record a selected screen region</td></tr>
+<tr><td><code>SUPER + SHIFT + ALT + S</code></td><td>Select a screen region to capture</td></tr>
+<tr><td><code>SUPER + SHIFT + C</code></td><td>Pick a color from the screen</td></tr>
+<tr><td><code>SUPER + SHIFT + S</code></td><td>Freeze screen for screenshot selection</td></tr>
+</tbody></table>
+<h3>Media &amp; Volume</h3>
+<table><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>CTRL + SUPER + -</code></td><td>Previous media track</td></tr>
+<tr><td><code>CTRL + SUPER + =</code></td><td>Next media track</td></tr>
+<tr><td><code>CTRL + SUPER + Backspace</code></td><td>Stop media</td></tr>
+<tr><td><code>CTRL + SUPER + Space</code></td><td>Play / pause media</td></tr>
+<tr><td><code>SUPER + SHIFT + M</code></td><td>Mute / unmute speakers</td></tr>
+<tr><td><code>XF86AudioMicMute</code></td><td>Mute / unmute microphone (media key)</td></tr>
+<tr><td><code>XF86MonBrightnessDown</code></td><td>Brightness down (media key)</td></tr>
+<tr><td><code>XF86MonBrightnessUp</code></td><td>Brightness up (media key)</td></tr>
+</tbody></table>
+<h3>Clipboard &amp; Emoji</h3>
+<table><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>SUPER + .</code></td><td>Open emoji picker</td></tr>
+<tr><td><code>SUPER + ALT + V</code></td><td>Delete latest clipboard entry</td></tr>
+<tr><td><code>SUPER + V</code></td><td>Open clipboard history</td></tr>
+</tbody></table>
+<h3>System &amp; Shell Recovery</h3>
+<table><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>CTRL + SUPER + ALT + R</code></td><td>Restart Quickshell panel (fixes glitched UI)</td></tr>
+<tr><td><code>SUPER + ALT + L</code></td><td>Restart shell and lock screen</td></tr>
+<tr><td><code>SUPER + SHIFT + L</code></td><td>Suspend / hibernate</td></tr>
+</tbody></table>
+<h3>Custom Extras</h3>
+<table><thead><tr><th>Keys</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>SUPER + ALT + G</code></td><td>Open the Wallhaven wallpaper picker</td></tr>
+<tr><td><code>SUPER + ALT + W</code></td><td>Fetch and set a random Wallhaven wallpaper</td></tr>
+</tbody></table>
+<footer>jone OS — Hyprland + Caelestia + Quickshell · Generated from your live keybind config · Type <code>jone-help</code> in a terminal for a quick cheat sheet.</footer>
+</div>
+<script>
+function filter(q) {
+  q = q.toLowerCase().trim();
+  document.querySelectorAll('tr').forEach(r => {
+    r.style.display = (!q || r.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+  document.querySelectorAll('h3').forEach(h => {
+    let t = h.nextElementSibling, shown = false;
+    while (t && t.tagName === 'TABLE') {
+      if ([...t.querySelectorAll('tr')].some(r => r.style.display !== 'none')) shown = true;
+      t = t.nextElementSibling;
+    }
+    if (t && t.tagName === 'H3') h.style.display = (!q || shown) ? '' : 'none';
+  });
+}
+</script></body></html>

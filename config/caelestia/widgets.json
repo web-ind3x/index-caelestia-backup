@@ -1,0 +1,9 @@
+{
+    "blur": 0.5,
+    "calendarWeather": true,
+    "clock": true,
+    "media": true,
+    "opacity": 0.4,
+    "system": true,
+    "visualiser": true
+}

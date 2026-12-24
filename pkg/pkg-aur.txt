@@ -1,0 +1,17 @@
+ai.storyteller.artcraft-launcher
+caelestia-cli
+caelestia-shell
+darkly-bin
+heroic-games-launcher-bin
+libcava
+mpvpaper
+papirus-folders
+pwvucontrol
+python-materialyoucolor
+qt6-m3shapes-git
+quickshell-git
+redhat-fonts
+sddm-silent-theme
+ttf-rubik-vf
+whatsapp-linux-desktop-bin
+zen-browser-bin
