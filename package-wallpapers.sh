@@ -23,7 +23,7 @@ echo "==> Building wallpapers-animated.tar.zst"
 ( cd "$SRC" && find . -path ./.git -prune -o -type f \
     \( -iname '*.mp4' -o -iname '*.gif' -o -iname '*.webm' \) \
     ! -iname '*college*' -print0 ) \
-  | tar -C "$SRC" --null -T - -cf - --exclude='*college*' \
+  | tar -C "$SRC" --exclude='*college*' -cf - --null -T - \
   | zstd -T0 -3 -o "$OUT/wallpapers-animated.tar.zst"
 
 ls -lh "$OUT"/*.tar.zst
